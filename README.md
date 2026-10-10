@@ -83,7 +83,29 @@ Open `config.json` and fill in:
 - `location.default_city` — your city for "what's the weather"
 - `git.repo` — path to a git repo you want Nova to check
 
-### Piper voice model
+### Google Calendar and Gmail (optional)
+
+Nova can read your Google Calendar and Gmail with read-only access.
+
+1. Go to [console.cloud.google.com](https://console.cloud.google.com) and create a project
+2. Enable **Gmail API** and **Google Calendar API** in the API library
+3. Go to **APIs & Services → OAuth consent screen** → External → fill in app name (Nova) → save through all steps
+4. Go to **Audience → Test users** → add your Gmail address
+5. Go to **Credentials → Create Credentials → OAuth 2.0 Client ID** → Desktop app → Create → Download JSON
+6. Rename the downloaded file to `credentials.json` and place it in the project root
+7. Run Nova once and say "what's on my calendar today" — a browser tab opens for sign-in, click Allow
+8. `token.json` is saved automatically and reused from then on
+
+Both `credentials.json` and `token.json` are in `.gitignore` and will never be pushed.
+
+Once connected you can say:
+- "What's on my calendar today / tomorrow / this week"
+- "Do I have any unread emails"
+- "Check my inbox"
+- "Search my email for X"
+- "Read the latest email from X"
+
+
 
 Download **en_US-ryan-high.onnx** and **en_US-ryan-high.onnx.json** from [rhasspy/piper-voices on HuggingFace](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ryan/high) and place both files in `models\`.
 
