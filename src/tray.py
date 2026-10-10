@@ -1,8 +1,7 @@
 """
-Nova system tray app.
-Run with pythonw.exe to stay in the tray with no console window.
-Double-click the icon to start/stop Nova in voice mode.
-Right-click for the full menu.
+Nova system tray — thin launcher only. No brain imports.
+Run with pythonw.exe (no console window).
+Double-click icon to start/stop voice mode. Right-click for menu.
 """
 import subprocess
 import sys
@@ -22,17 +21,13 @@ _icon_ref = None
 
 
 def _make_icon(running=False):
-    size = 64
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    bg = (30, 120, 200) if running else (30, 30, 50)
-    d.ellipse([0, 0, size - 1, size - 1], fill=bg)
-    # Draw N using lines
-    lw, pad = 5, 14
-    pts = [(pad, pad), (pad, size - pad), (pad, pad), (size - pad, size - pad),
-           (size - pad, pad), (size - pad, size - pad)]
-    for i in range(0, len(pts), 2):
-        d.line([pts[i], pts[i + 1]], fill="white", width=lw)
+    d.ellipse([0, 0, 63, 63], fill=(30, 120, 200) if running else (30, 30, 50))
+    lw, p = 5, 14
+    d.line([(p, p), (p, 64 - p)], fill="white", width=lw)
+    d.line([(64 - p, p), (64 - p, 64 - p)], fill="white", width=lw)
+    d.line([(p, p), (64 - p, 64 - p)], fill="white", width=lw)
     return img
 
 
@@ -48,9 +43,13 @@ def _start(mode=""):
         args = [str(PYTHON), str(MAIN)]
         if mode:
             args.append(f"--{mode}")
-        _proc = subprocess.Popen(args, creationflags=subprocess.CREATE_NEW_CONSOLE)
+        _proc = subprocess.Popen(
+            args,
+            cwd=str(ROOT),
+            creationflags=subprocess.CREATE_NEW_CONSOLE,
+        )
     if _icon_ref:
-        _icon_ref.icon = _make_icon(running=True)
+        _icon_ref.icon = _make_icon(True)
         _icon_ref.title = "Nova — Running"
 
 
@@ -59,9 +58,9 @@ def _stop():
     with _lock:
         if _proc and _proc.poll() is None:
             _proc.terminate()
-            _proc = None
+        _proc = None
     if _icon_ref:
-        _icon_ref.icon = _make_icon(running=False)
+        _icon_ref.icon = _make_icon(False)
         _icon_ref.title = "Nova"
 
 
@@ -72,30 +71,23 @@ def _toggle(icon, item=None):
         _start()
 
 
-def _status_label(item):
+def _status(item):
     return "● Running" if _is_running() else "○ Stopped"
 
 
 def main():
     global _icon_ref
-
     menu = pystray.Menu(
-        pystray.MenuItem(_status_label, None, enabled=False),
+        pystray.MenuItem(_status, None, enabled=False),
         pystray.Menu.SEPARATOR,
-        pystray.MenuItem("Start — voice mode", lambda i, it: _start()),
-        pystray.MenuItem("Start — push to talk", lambda i, it: _start("ptt")),
-        pystray.MenuItem("Start — text mode", lambda i, it: _start("text")),
-        pystray.MenuItem("Stop Nova", lambda i, it: _stop()),
+        pystray.MenuItem("Start  —  voice", lambda i, it: _start()),
+        pystray.MenuItem("Start  —  push to talk", lambda i, it: _start("ptt")),
+        pystray.MenuItem("Start  —  text mode", lambda i, it: _start("text")),
+        pystray.MenuItem("Stop", lambda i, it: _stop()),
         pystray.Menu.SEPARATOR,
         pystray.MenuItem("Quit", lambda i, it: (_stop(), i.stop())),
     )
-
-    icon = pystray.Icon(
-        name="Nova",
-        icon=_make_icon(running=False),
-        title="Nova",
-        menu=menu,
-    )
+    icon = pystray.Icon("Nova", _make_icon(False), "Nova", menu)
     icon.default_action = _toggle
     _icon_ref = icon
     icon.run()

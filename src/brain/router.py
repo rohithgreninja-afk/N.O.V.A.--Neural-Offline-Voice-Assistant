@@ -223,16 +223,18 @@ def fast_route(text, last_tool=None):
             return hit("files", action="read", path=rd.group(1))
     if re.search(r"\bcalendar\b|\bagenda\b|\bappointments?\b|\bmeetings?\b|\bwhat do i have\b|\bmy events\b|\bschedule\b", low):
         w = "week" if re.search(r"\bweek\b", low) else "tomorrow" if "tomorrow" in low else "yesterday" if "yesterday" in low else "today"
-        q = re.search(r"\b(?:about|with|for|titled?)\s+(.+?)[?.!\s]*$", t, re.I)
+        q = re.search(r"\b(?:about|with|titled?)\s+(?!this|next|the\s+week)(.+?)[?.!\s]*$", t, re.I)
         return hit("calendar", action="list", when=w, title=q.group(1) if q else "")
-    if re.search(r"\b(?:e-?mail|gmail|inbox|unread|messages?)\b", low) and not re.search(r"\bdraft\b|\bwrite\b|\bcompose\b|\bsend\b", low):
+    if re.search(r"\b(?:e-?mails?|gmail|inbox|unread|my mail|my messages?)\b", low) and not re.search(r"\bdraft\b|\bwrite\b|\bcompose\b|\bsend\b", low):
+        if re.search(r"\bimportant\b|\bpriority\b|\bprioritize\b", low):
+            return hit("mail", action="search", query="is:important")
         if re.search(r"\bsearch\b|\bfind\b|\bfrom\b|\babout\b", low):
             q = re.search(r"(?:search|find|from|about)\s+(?:e-?mails?\s+)?(?:from\s+|about\s+)?(.+?)[?.!\s]*$", t, re.I)
-            return hit("mail", action="search", query=q.group(1) if q else query)
+            return hit("mail", action="search", query=q.group(1) if q else "")
         if re.search(r"\bread\b|\bopen\b|\bwhat does.+say\b|\bshow me\b", low):
             q = re.search(r"(?:from|about|re:?)\s+(.+?)[?.!\s]*$", t, re.I)
             return hit("mail", action="read", query=q.group(1) if q else "")
-        if re.search(r"\blatest\b|\brecent\b|\bnew\b|\bshow\b|\blist\b", low):
+        if re.search(r"\blatest\b|\brecent\b|\bnew\b|\bshow\b|\blist\b|\bcheck\b|\bread\b", low):
             return hit("mail", action="inbox")
         return hit("mail", action="unread")
     if _DATE.search(t):

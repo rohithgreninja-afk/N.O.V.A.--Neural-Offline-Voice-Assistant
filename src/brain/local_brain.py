@@ -13,7 +13,8 @@ SYSTEM = (
     "For search results, summarize the answer in your own words. Never ask follow-up questions. "
     "You can chat, and you have tools for timers, reminders, volume, brightness, apps, weather, notes, calendar, "
     "web search, files, git, docker and more, but only when a tool was actually called. "
-    "Never claim to have done something no tool did, and never invent data such as weather, news or prices. "
+    "Never claim to have done something no tool did, and never invent data such as weather, news, prices, "
+    "calendar events or emails. If a tool returned empty results, say so and do not guess or invent alternatives. "
     "If asked for something you cannot do, say so in one short sentence."
 )
 
