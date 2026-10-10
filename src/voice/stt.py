@@ -27,9 +27,21 @@ PROMPT = (
 
 
 def transcribe(audio):
-    """audio: float32 mono 16 kHz numpy array."""
-    segments, _ = load().transcribe(
+    """audio: float32 mono 16 kHz numpy array. Returns empty string if speech confidence is low."""
+    segments, info = load().transcribe(
         audio, language="en", beam_size=1, vad_filter=True,
         initial_prompt=PROMPT, condition_on_previous_text=False,
     )
-    return " ".join(s.text.strip() for s in segments).strip()
+    parts = []
+    for s in segments:
+        if s.no_speech_prob > 0.6:   # Whisper is more than 60% sure this is not speech — skip
+            continue
+        text = s.text.strip()
+        if text:
+            parts.append(text)
+    result = " ".join(parts).strip()
+    # Reject very short results that look like hallucinations (single chars, just numbers, etc.)
+    words = result.split()
+    if len(words) <= 1 and not any(c.isalpha() for c in result):
+        return ""
+    return result

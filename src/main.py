@@ -114,6 +114,7 @@ def voice_loop(ptt):
             state = S.SPEAKING
         elif state is S.SPEAKING:
             tts.speak(reply)
+            time.sleep(0.4)   # let speaker resonance die out before mic opens
             listener.flush()
             print("(listening, say 'quit' to go back to sleep)")
             followup = True
