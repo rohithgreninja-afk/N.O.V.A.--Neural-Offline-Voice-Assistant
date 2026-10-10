@@ -24,7 +24,14 @@
   "location": {
     "default_city": "Bengaluru"
   },
-  "apps": {},
+  "google": {
+    "credentials_file": "credentials.json",
+    "token_file": "token.json"
+  },
+  "apps": {
+    "opera gx": "C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Programs\\Opera GX\\opera.exe",
+    "discord": "C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Discord\\app-X.X.XXXX\\Discord.exe"
+  },
   "git": {
     "repo": "C:\\Projects\\Jarvis"
   },
@@ -33,7 +40,7 @@
   },
   "tools": {
     "SIMPLE_TOOLS": ["open_app", "set_timer", "get_time", "get_weather", "volume", "brightness", "help"],
-    "LOCAL_TOOLS":  ["web_search", "clipboard", "terminal", "git", "docker", "notes", "files", "media", "calendar"],
+    "LOCAL_TOOLS":  ["web_search", "clipboard", "terminal", "git", "docker", "notes", "files", "media", "calendar", "mail"],
     "GEMINI_TOOLS": ["deep_research", "complex_plan", "search_synthesis", "describe_screenshot",
                      "explain_error", "draft_email", "summarize_document"]
   },

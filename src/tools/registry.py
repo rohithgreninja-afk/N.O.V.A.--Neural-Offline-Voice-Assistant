@@ -1,12 +1,13 @@
 import inspect
 
 from config import CONFIG
-from . import apps, clock, events, files, notes, research, shell, system, timers, vision, weather, web, writing
+from . import apps, clock, events, files, gcalendar, gmail, notes, research, shell, system, timers, vision, weather, web, writing
 
 HELP = (
     "I can set timers and reminders, control volume and brightness, open apps, check the weather, "
-    "take notes, keep a simple calendar, search the web, check git and docker, browse your folders, "
-    "read your clipboard, summarize documents, draft emails, describe your screen, research topics and make plans."
+    "take notes, check your Google Calendar and Gmail, search the web, check git and docker, "
+    "browse your folders, read your clipboard, summarize documents, draft emails, describe your screen, "
+    "research topics and make plans."
 )
 
 
@@ -61,9 +62,13 @@ TOOLS = {
     "media": {"description": "Play, pause, skip media, or search YouTube.",
               "parameters": _p(action={"type": "string", "enum": ["play_pause", "next", "previous", "stop"]},
                                query=_s()), "fn": system.media},
-    "calendar": {"description": "Add calendar events or list what is coming up.",
-                 "parameters": _p(action={"type": "string", "enum": ["add", "list"]}, title=_s(), when=_s()),
-                 "fn": events.calendar},
+    "calendar": {"description": "Check Google Calendar — list events for today, tomorrow or this week.",
+                 "parameters": _p(action={"type": "string", "enum": ["list"]}, title=_s(), when=_s()),
+                 "fn": gcalendar.calendar},
+    "mail": {"description": "Check Gmail — unread count, latest inbox, search or read an email.",
+             "parameters": _p(action={"type": "string", "enum": ["unread", "inbox", "search", "read"]},
+                              query=_s(), count=_i()),
+             "fn": gmail.mail},
     "deep_research": {"description": "Research a topic on the web and summarize it.",
                       "parameters": _p(topic=_s()), "fn": research.deep_research, "main": "topic"},
     "complex_plan": {"description": "Make a step by step plan for a goal.",

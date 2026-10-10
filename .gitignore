@@ -10,6 +10,8 @@ env/
 config.json
 .env
 *.key
+credentials.json
+token.json
 
 # Dev state (personal progress notes)
 docs/state/

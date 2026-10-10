@@ -59,7 +59,9 @@ KEYS = {"play_pause": 0xB3, "pause": 0xB3, "play": 0xB3, "resume": 0xB3, "next":
 
 def media(action: str = "play_pause", query: str = "") -> str:
     if query:
-        webbrowser.open("https://www.youtube.com/results?search_query=" + quote_plus(query))
+        from .apps import _open_url
+        url = "https://www.youtube.com/results?search_query=" + quote_plus(query)
+        _open_url(url, "youtube")
         return f"Searching YouTube for {query}."
     vk = KEYS.get((action or "").lower())
     if not vk:

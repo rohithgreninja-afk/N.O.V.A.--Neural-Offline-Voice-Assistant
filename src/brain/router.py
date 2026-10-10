@@ -221,12 +221,20 @@ def fast_route(text, last_tool=None):
         rd = re.search(r"\bread\b.*?\bfile\b\s+(.+?)[.!?\s]*$", t, re.I)
         if rd:
             return hit("files", action="read", path=rd.group(1))
-    if re.search(r"\bcalendar\b|\bagenda\b|\bappointments?\b|\bmeetings?\b|\bwhat do i have\b|\bmy events\b", low):
-        a = re.search(_LEAD + r"(?:add|schedule|create|put|book|set up)\s+(?:an?\s+|the\s+)?(?:event\s+|meeting\s+|appointment\s+)?(?P<t>.+?)\s+(?P<w>(?:on|at|tomorrow|today|tonight|next|this|in)\b.+?)(?:\s+(?:to|on|in)\s+(?:my\s+)?calendar)?[.!?\s]*$", t, re.I)
-        if a:
-            return hit("calendar", action="add", title=re.sub(r"^(?:a|an|the)\s+", "", a.group("t"), flags=re.I), when=a.group("w"))
-        w = "week" if re.search(r"\bweek\b", low) else "tomorrow" if "tomorrow" in low else "today"
-        return hit("calendar", action="list", when=w)
+    if re.search(r"\bcalendar\b|\bagenda\b|\bappointments?\b|\bmeetings?\b|\bwhat do i have\b|\bmy events\b|\bschedule\b", low):
+        w = "week" if re.search(r"\bweek\b", low) else "tomorrow" if "tomorrow" in low else "yesterday" if "yesterday" in low else "today"
+        q = re.search(r"\b(?:about|with|for|titled?)\s+(.+?)[?.!\s]*$", t, re.I)
+        return hit("calendar", action="list", when=w, title=q.group(1) if q else "")
+    if re.search(r"\b(?:e-?mail|gmail|inbox|unread|messages?)\b", low) and not re.search(r"\bdraft\b|\bwrite\b|\bcompose\b|\bsend\b", low):
+        if re.search(r"\bsearch\b|\bfind\b|\bfrom\b|\babout\b", low):
+            q = re.search(r"(?:search|find|from|about)\s+(?:e-?mails?\s+)?(?:from\s+|about\s+)?(.+?)[?.!\s]*$", t, re.I)
+            return hit("mail", action="search", query=q.group(1) if q else query)
+        if re.search(r"\bread\b|\bopen\b|\bwhat does.+say\b|\bshow me\b", low):
+            q = re.search(r"(?:from|about|re:?)\s+(.+?)[?.!\s]*$", t, re.I)
+            return hit("mail", action="read", query=q.group(1) if q else "")
+        if re.search(r"\blatest\b|\brecent\b|\bnew\b|\bshow\b|\blist\b", low):
+            return hit("mail", action="inbox")
+        return hit("mail", action="unread")
     if _DATE.search(t):
         return hit("get_time", what="date")
     if _TIME.search(t):
