@@ -1,0 +1,43 @@
+{
+  "models": {
+    "router":      "phi4-mini",
+    "local_brain": "qwen2.5:7b-instruct-q4_K_M",
+    "ollama_host": "http://localhost:11434"
+  },
+  "apis": {
+    "gemini_api_key": "YOUR_GEMINI_API_KEY_HERE",
+    "gemini_model":   "gemini-3.5-flash"
+  },
+  "voice": {
+    "whisper_model":  "small.en",
+    "whisper_device": "cpu",
+    "piper_model":    "en_US-ryan-high",
+    "mic_device":     null
+  },
+  "wake_word": {
+    "mode":      "stt",
+    "name":      "nova",
+    "models":    ["hey_jarvis"],
+    "threshold": 0.5,
+    "device":    "cpu"
+  },
+  "location": {
+    "default_city": "Bengaluru"
+  },
+  "apps": {},
+  "git": {
+    "repo": "C:\\Projects\\Jarvis"
+  },
+  "files": {
+    "roots": []
+  },
+  "tools": {
+    "SIMPLE_TOOLS": ["open_app", "set_timer", "get_time", "get_weather", "volume", "brightness", "help"],
+    "LOCAL_TOOLS":  ["web_search", "clipboard", "terminal", "git", "docker", "notes", "files", "media", "calendar"],
+    "GEMINI_TOOLS": ["deep_research", "complex_plan", "search_synthesis", "describe_screenshot",
+                     "explain_error", "draft_email", "summarize_document"]
+  },
+  "memory": {
+    "max_turns": 8
+  }
+}

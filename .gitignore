@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Secrets
+config.json
+.env
+*.key
+
+# Dev state (personal progress notes)
+docs/state/
+
+# Logs
+logs/
+*.log
+
+# Models (too large for git)
+models/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime data
+data/
