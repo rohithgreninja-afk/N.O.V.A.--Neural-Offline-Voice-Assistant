@@ -2,10 +2,9 @@ import inspect
 
 from config import CONFIG
 from . import apps, clock, events, files, gcalendar, gmail, notes, research, shell, system, timers, vision, weather, web, writing
-
 HELP = (
-    "I can set timers and reminders, control volume and brightness, open apps, check the weather, "
-    "take notes, check your Google Calendar and Gmail, search the web, check git and docker, "
+    "I can set timers and reminders, control volume and brightness, open apps including WhatsApp and YouTube, "
+    "check the weather, take notes, check your Google Calendar and Gmail, search the web, check git and docker, "
     "browse your folders, read your clipboard, summarize documents, draft emails, describe your screen, "
     "research topics and make plans."
 )
@@ -32,7 +31,13 @@ TOOLS = {
     "set_timer": {"description": "Set, list or cancel timers and reminders.",
                   "parameters": _p(action={"type": "string", "enum": ["set", "list", "cancel"]}, seconds=_i(),
                                    label=_s(), at=_s("clock time for a reminder")), "fn": timers.set_timer},
-    "open_app": {"description": "Open an application or website.", "parameters": _p(name=_s()), "fn": apps.open_app},
+    "open_app": {"description": "Open an application, website, WhatsApp or YouTube.", "parameters": _p(name=_s()), "fn": apps.open_app},
+    "whatsapp": {"description": "Open WhatsApp or send a message to a contact.",
+                 "parameters": _p(action={"type": "string", "enum": ["open", "send"]},
+                                  contact=_s("contact name or phone number"), message=_s()),
+                 "fn": apps.whatsapp},
+    "youtube": {"description": "Search YouTube or open it.",
+                "parameters": _p(query=_s()), "fn": apps.youtube_search, "main": "query"},
     "volume": {"description": "Change or read the system volume.",
                "parameters": _p(action={"type": "string", "enum": ["up", "down", "set", "mute", "unmute", "get"]},
                                 level=_i()), "fn": system.volume},

@@ -32,8 +32,12 @@
     "opera gx": "C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Programs\\Opera GX\\opera.exe",
     "discord": "C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Discord\\app-X.X.XXXX\\Discord.exe"
   },
+  "contacts": {
+    "mom": "+919XXXXXXXXX",
+    "dad": "+919XXXXXXXXX"
+  },
   "git": {
-    "repo": "C:\\Projects\\Jarvis"
+    "repo": "C:\\Projects\\YOUR_PROJECT"
   },
   "files": {
     "roots": []

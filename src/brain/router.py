@@ -254,8 +254,22 @@ def fast_route(text, last_tool=None):
     if pg:
         return hit("terminal", command=f"ping -n 2 {pg.group(1)}")
     s = re.match(_LEAD + r"(?:search(?:\s+(?:the\s+)?(?:web|internet|online))?(?:\s+for)?|google|look\s+up|look\s+for|web\s+search(?:\s+for)?)\s+(.+?)[.!?\s]*$", t, re.I)
-    if s:
+    if s and not re.search(r"\byoutube\b|\byt\b", low):
         return hit("web_search", _fast=False, query=s.group(1))
+    if re.search(r"\bwhatsapp\b", low):
+        if re.search(r"\bsend\b|\bmessage\b|\btext\b|\bwrite\b|\btell\b", low):
+            c = re.search(r"\b(?:to|message|text)\s+(?:my\s+)?([a-z][a-z ]{1,30}?)\s+(?:saying|that|to say|:)\s+(.+?)[.!?\s]*$", t, re.I)
+            if c:
+                return hit("whatsapp", action="send", contact=c.group(1).strip(), message=c.group(2).strip())
+            cn = re.search(r"\b(?:to|message|text)\s+(?:my\s+)?([a-z][a-z ]{1,30}?)[.!?\s]*$", t, re.I)
+            return hit("whatsapp", action="send", contact=cn.group(1).strip() if cn else "", message="")
+        return hit("whatsapp", action="open")
+    yt = re.search(r"\b(?:search|find|look up|play|open|watch)\b.*?\b(?:on\s+)?(?:youtube|yt)\b", low)
+    if yt or re.search(r"^(?:youtube|yt)\b", low):
+        q = re.search(r"\b(?:search|find|play|watch)\s+(.+?)\s+(?:on\s+)?(?:youtube|yt)[.!?\s]*$", t, re.I)
+        if not q:
+            q = re.search(r"\b(?:youtube|yt)\b.*?(?:for|:)\s+(.+?)[.!?\s]*$", t, re.I)
+        return hit("youtube", query=q.group(1).strip() if q else "")
     o = re.match(_LEAD + r"(?:open|launch|start)\s+(?:up\s+)?(.+?)[.!?\s]*$", t, re.I)
     if o:
         return hit("open_app", name=o.group(1))
